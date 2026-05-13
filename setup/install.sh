@@ -15,7 +15,7 @@ fi
 echo -e "${GREEN}设置系统时区为 Asia/Shanghai...${RESET}"
 timedatectl set-timezone Asia/Shanghai
 
-# 更新系统
+# 更新系统源 & 更新系统组件
 echo -e "${GREEN}正在更新系统...${RESET}"
 apt update && apt upgrade -y && apt install -y net-tools
 
@@ -38,8 +38,7 @@ tee /etc/apt/sources.list.d/docker.list > /dev/null
 
 # 更新源并安装 Docker
 echo -e "${GREEN}安装 Docker...${RESET}"
-apt update
-apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+apt update && apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
 # 配置 Docker 支持远程访问
 echo -e "${GREEN}配置 Docker 支持远程访问...${RESET}"
